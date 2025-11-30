@@ -1,0 +1,15 @@
+{
+  "name": "to-do-1ist",
+  "version": "1.0.0",
+  "main": "test_scoring.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "description": "",
+  "dependencies": {
+    "tape": "^5.9.0"
+  }
+}

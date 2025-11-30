@@ -1,0 +1,76 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Task Analyzer</title>
+    <link rel="stylesheet" href="{% static 'styles.css' %}">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>smart task analyzer</h1>
+            
+        </header>
+
+        <main>
+            <!-- inputs -->
+            <section class="input-section">
+                <h2>add Tasks</h2>
+                
+                <div class="input-methods">
+                    <!-- input form-->
+                    <div class="form-container">
+                        <h3>what's next?</h3>
+                        <form id="task-form">
+                            <input type="text" id="title" placeholder="task title" required>
+                            <input type="date" id="due_date" required>
+                            <input type="number" id="estimated_hours" placeholder="estimated hours" min="0.5" step="0.5" required>
+                            <input type="number" id="importance" placeholder="importance (1-10)" min="1" max="10" required>
+                            <button type="submit">add</button>
+                        </form>
+                    </div>
+
+                    <!-- bulk ip -->
+                    <div class="json-container">
+                        <h3>Bulk Import (JSON)</h3>
+                        <textarea id="json-input" placeholder='[{"title":"task 1","due_date":"2025-12-01","estimated_hours":3,"importance":8}]'></textarea>
+                        <button id="load-json">load Tasks</button>
+                    </div>
+                </div>
+
+                <!-- current tasks displayed-->
+                <div class="current-tasks">
+                    <h3>current Tasks (<span id="task-count">0</span>)</h3>
+                    <div id="tasks-list"></div>
+                </div>
+
+                <!-- controls for analysi -->
+                <div class="controls">
+                    <label for="strategy">Sorting Strategy:</label>
+                    <select id="strategy">
+                        <option value="smart_balance">smart balance</option>
+                        <option value="fastest_wins">low effort - fast wins</option>
+                        <option value="high_impact">important</option>
+                        <option value="deadline_driven">URGENT!</option>
+                    </select>
+                    <button id="analyze-btn" class="primary">analyze</button>
+                    <button id="suggest-btn">top 3</button>
+                    <button id="clear-btn" class="secondary">clear</button>
+                </div>
+            </section>
+
+            <!-- o/p-->
+            <section class="output-section">
+                <h2>Analysis</h2>
+                <div id="loading" class="loading hidden">working analysis</div>
+                <div id="error" class="error hidden"></div>
+                <div id="results"></div>
+            </section>
+        </main>
+    </div>
+
+    <script src="{% static 'script.js' %}"></script>
+</body>
+</html>
